@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #F3F5F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C2733;
+  --color-ink-muted: #526273;
+  --color-line: rgba(46, 70, 96, 0.1);
+
+  --color-steel-50: #EEF3F8;
+  --color-steel-100: #DCE6F0;
+  --color-steel-200: #BDD0E2;
+  --color-steel-500: #527394;
+  --color-steel-600: #436280;
+  --color-steel-700: #344F69;
+  --color-steel-800: #263B50;
+
+  --color-coral-50: #FDF1ED;
+  --color-coral-100: #FADFD6;
+  --color-coral-200: #F4C0AE;
+  --color-coral-500: #D46A52;
+  --color-coral-600: #BC553D;
+  --color-coral-700: #9C412C;
+
+  --color-sage-50: #EAF5EF;
+  --color-sage-100: #D0EBDC;
+  --color-sage-600: #236E4E;
+  --color-sage-700: #1B573D;
+
+  --shadow-soft: 0 10px 30px -14px rgba(38, 59, 80, 0.14), 0 2px 6px -2px rgba(38, 59, 80, 0.06);
+  --shadow-card: 0 14px 34px -18px rgba(38, 59, 80, 0.18), 0 2px 8px -2px rgba(38, 59, 80, 0.05);
+  --shadow-float: 0 18px 44px -16px rgba(38, 59, 80, 0.24), 0 4px 12px -4px rgba(38, 59, 80, 0.1);
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #F3F5F8;
+  color: #1C2733;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: #F3F5F8;
+  color: #1C2733;
+  overflow-x: clip;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Smooth glass surfaces */
+.glass-bar {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-modal {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Hide scrollbars on horizontal chip strips while preserving scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area bottom padding for notched phones */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle entrance keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid #436280;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
